@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose You - ROI proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=GFS+Baskerville&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1d24;--muted:#6b6670;--morocco:#B67267;--indigo:#B3B8D9;--indigo-d:#2E3466;--green:#A8BBA2;--green-d:#2F4A2A;--paper:#F5EFE6;--line:#e4dbcd;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#faf7f2;font-size:15px;line-height:1.45}
+header{background:var(--morocco);color:#fff;padding:22px 32px}
+header .logo{height:28px;width:auto;display:block;margin-bottom:10px}
+header h1{font-family:'GFS Baskerville',serif;font-weight:400;font-size:30px;margin:0}
+header p{margin:4px 0 0;opacity:.9}
+main{max-width:1180px;margin:0 auto;padding:24px 24px 60px;display:grid;grid-template-columns:380px 1fr;gap:24px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 18px 8px;margin-bottom:18px}
+.panel h2{font-family:'GFS Baskerville',serif;font-weight:400;font-size:21px;margin:0 0 10px}
+.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px;font-weight:600}
+label{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+label.wide{grid-template-columns:1fr}
+input,select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid #d9d6de;border-radius:6px;width:100%;background:#fff;color:var(--ink);text-align:right}
+input[type=text]{text-align:left}
+select{text-align:left}
+input:focus,select:focus{outline:2px solid var(--indigo);border-color:var(--indigo-d)}
+table.grid{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px}
+table.grid th{font-weight:600;text-align:right;color:var(--muted);font-size:12px;padding:4px}
+table.grid th:first-child,table.grid td:first-child{text-align:left}
+table.grid td{padding:3px 4px}
+table.grid input{padding:5px 6px}
+.note{font-size:12px;color:var(--muted);margin:4px 0 10px}
+details summary{cursor:pointer;font-family:'GFS Baskerville',serif;font-size:21px}
+details[open] summary{margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .v{font-family:'Inter',sans-serif;font-weight:600;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.hero{background:var(--paper)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:'Inter',sans-serif;fill:var(--ink)}
+.chart .axis{fill:var(--muted);font-size:12px}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin:4px 0 8px;flex-wrap:wrap}
+.legend span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+table.out{width:100%;border-collapse:collapse;font-size:14px}
+table.out th,table.out td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+table.out th:first-child,table.out td:first-child{text-align:left}
+table.out th{font-size:12px;color:var(--muted);font-weight:600}
+table.out tr.total td{font-weight:600;border-bottom:2px solid var(--ink)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 8px;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9}
+ul.later{margin:6px 0 12px;padding-left:18px}
+ul.later li{margin-bottom:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+button{font:inherit;font-size:14px;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+.prepared{font-size:13px;color:var(--muted);margin:0 0 14px}
+@media print{
+  body{background:#fff;font-size:12px}
+  header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{display:block;padding:12px}
+  .inputs,.actions,.no-print{display:none!important}
+  .panel,.kpi{break-inside:avoid}
+  .kpi.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header>
+<svg xmlns='http://www.w3.org/2000/svg' class='logo' role='img' aria-label='Choose You' viewBox='-60 249.6 5745 830.4'><path transform='translate(0,1000) scale(1,-1)' d='M392 704Q503 704 589.5 649.5Q676 595 715 495H578Q551 550 503.0 577.0Q455 604 392 604Q323 604 269.0 573.0Q215 542 184.5 484.0Q154 426 154 349Q154 272 184.5 214.0Q215 156 269.0 124.5Q323 93 392 93Q455 93 503.0 120.0Q551 147 578 202H715Q676 102 589.5 48.0Q503 -6 392 -6Q294 -6 213.0 39.5Q132 85 84.5 166.0Q37 247 37 349Q37 451 84.5 532.0Q132 613 213.5 658.5Q295 704 392 704Z' fill='#FFFFFF'/><path transform='translate(753,1000) scale(1,-1)' d='M579 325V0H466V308Q466 382 429.0 421.5Q392 461 328 461Q264 461 226.5 421.5Q189 382 189 308V0H75V740H189V487Q218 522 262.5 541.0Q307 560 360 560Q423 560 472.5 533.0Q522 506 550.5 453.0Q579 400 579 325Z' fill='#FFFFFF'/><circle cx='1697.0' cy='720.0' r='225.0' fill='none' stroke='#B3B8D9' stroke-width='120'/><circle cx='2147.0' cy='594.6' r='225.0' fill='none' stroke='#A8BBA2' stroke-width='120'/><path transform='translate(2442.0,1000) scale(1,-1)' d='M45 169H163Q166 134 196.5 110.5Q227 87 273 87Q321 87 347.5 105.5Q374 124 374 153Q374 184 344.5 199.0Q315 214 251 232Q189 249 150.0 265.0Q111 281 82.5 314.0Q54 347 54 401Q54 445 80.0 481.5Q106 518 154.5 539.0Q203 560 266 560Q360 560 417.5 512.5Q475 465 479 383H365Q362 420 335.0 442.0Q308 464 262 464Q217 464 193.0 447.0Q169 430 169 402Q169 380 185.0 365.0Q201 350 224.0 341.5Q247 333 292 320Q352 304 390.5 287.5Q429 271 457.0 239.0Q485 207 486 154Q486 107 460.0 70.0Q434 33 386.5 12.0Q339 -9 275 -9Q210 -9 158.5 14.5Q107 38 77.0 78.5Q47 119 45 169Z' fill='#FFFFFF'/><path transform='translate(2956.0,1000) scale(1,-1)' d='M576 233H155Q160 167 204.0 127.0Q248 87 312 87Q404 87 442 164H565Q540 88 474.5 39.5Q409 -9 312 -9Q233 -9 170.5 26.5Q108 62 72.5 126.5Q37 191 37 276Q37 361 71.5 425.5Q106 490 168.5 525.0Q231 560 312 560Q390 560 451.0 526.0Q512 492 546.0 430.5Q580 369 580 289Q580 258 576 233ZM461 325Q460 388 416.0 426.0Q372 464 307 464Q248 464 206.0 426.5Q164 389 156 325Z' fill='#FFFFFF'/><path transform='translate(3793.0,1000) scale(1,-1)' d='M590 695 360 252V0H246V252L15 695H142L303 354L464 695Z' fill='#FFFFFF'/><path transform='translate(4378.0,1000) scale(1,-1)' d='M38 276Q38 360 75.0 425.0Q112 490 176.0 525.0Q240 560 319 560Q398 560 462.0 525.0Q526 490 563.0 425.0Q600 360 600 276Q600 192 562.0 127.0Q524 62 458.5 26.5Q393 -9 314 -9Q236 -9 173.0 26.5Q110 62 74.0 126.5Q38 191 38 276ZM483 276Q483 336 460.0 377.5Q437 419 399.0 440.0Q361 461 317 461Q273 461 235.5 440.0Q198 419 176.0 377.5Q154 336 154 276Q154 187 199.5 138.5Q245 90 314 90Q358 90 396.5 111.0Q435 132 459.0 174.0Q483 216 483 276Z' fill='#FFFFFF'/><path transform='translate(4996.0,1000) scale(1,-1)' d='M574 551V0H460V65Q433 31 389.5 11.5Q346 -8 297 -8Q232 -8 180.5 19.0Q129 46 99.5 99.0Q70 152 70 227V551H183V244Q183 170 220.0 130.5Q257 91 321 91Q385 91 422.5 130.5Q460 170 460 244V551Z' fill='#FFFFFF'/></svg>
+<h1 id="hTitle">Return on investment</h1>
+<p id="hSub">Staff turnover savings from Choose You</p>
+</header>
+<main>
+<section class="inputs">
+  <div class="panel">
+    <h2>The client</h2>
+    <label class="wide">Company name<input type="text" id="client" value="Example company"></label>
+    <label>Care tier<select id="tier"><option>Stability</option><option>Growth</option></select></label>
+    <label>Contract year<select id="year"><option>Year one</option><option>Renewal</option></select></label>
+    <h3>Staff turnover</h3>
+    <label>Current turnover a year (%)<input type="number" id="curTO" value="15" step="0.5" min="0"></label>
+    <label>Target turnover a year (%)<input type="number" id="tgtTO" value="11" step="0.5" min="0"></label>
+    <p class="note">Indonesia's average attrition was 15% in 2025 and 20.8% in 2024 (Aon).</p>
+    <h3>Staff and salaries</h3>
+    <table class="grid">
+      <tr><th>Level</th><th>Staff</th><th>Monthly salary (IDR)</th></tr>
+      <tr><td>Entry</td><td><input type="number" id="nE" value="210" min="0"></td><td><input type="number" id="sE" value="6000000" step="250000"></td></tr>
+      <tr><td>Manager</td><td><input type="number" id="nM" value="30" min="0"></td><td><input type="number" id="sM" value="20000000" step="500000"></td></tr>
+      <tr><td>Professional</td><td><input type="number" id="nP" value="60" min="0"></td><td><input type="number" id="sP" value="12000000" step="500000"></td></tr>
+    </table>
+    <label>Salary months a year<input type="number" id="months" value="13" step="1" min="12"></label>
+    <p class="note">13 = 12 months plus the THR religious holiday bonus.</p>
+  </div>
+
+  <div class="panel">
+    <details>
+      <summary>Cost of replacing a leaver</summary>
+      <p class="note">Share of a year's salary lost each time someone leaves: hiring, training, lost output while the new person gets up to speed. Defaults are the low end of published ranges.</p>
+      <label>Entry (%)<input type="number" id="rE" value="30" step="5" min="0"></label>
+      <label>Manager (%)<input type="number" id="rM" value="100" step="5" min="0"></label>
+      <label>Professional (%)<input type="number" id="rP" value="75" step="5" min="0"></label>
+      <p class="note">Ranges: entry level 30 to 50%, skilled or professional 75 to 125%, supervisory 100 to 150% (ATD, Manatal). A cautious single figure is about 21% for most roles (Center for American Progress).</p>
+    </details>
+  </div>
+
+  <div class="panel no-print">
+    <details>
+      <summary>Choose You price list</summary>
+      <p class="note">Per employee per month, 12-month contract, companies of 100 staff or more. Change these if the price list changes.</p>
+      <table class="grid">
+        <tr><th>From staff</th><th>Stability</th><th>Growth</th></tr>
+        <tr><td><input type="number" id="b1" value="100"></td><td><input type="number" id="s1" value="145000"></td><td><input type="number" id="g1" value="275000"></td></tr>
+        <tr><td><input type="number" id="b2" value="200"></td><td><input type="number" id="s2" value="140000"></td><td><input type="number" id="g2" value="245000"></td></tr>
+        <tr><td><input type="number" id="b3" value="500"></td><td><input type="number" id="s3" value="130000"></td><td><input type="number" id="g3" value="200000"></td></tr>
+        <tr><td><input type="number" id="b4" value="2000"></td><td><input type="number" id="s4" value="130000"></td><td><input type="number" id="g4" value="185000"></td></tr>
+      </table>
+      <label>Foundation, year one (IDR)<input type="number" id="fY1" value="125000000" step="5000000"></label>
+      <label>Foundation, renewal (IDR)<input type="number" id="fRen" value="95000000" step="5000000"></label>
+      <label>Add-ons this year (IDR)<input type="number" id="addons" value="0" step="1000000"></label>
+      <label>Early-adopter discount on Foundation (%)<input type="number" id="waiver" value="0" step="5" min="0" max="100"></label>
+    </details>
+  </div>
+</section>
+
+<section class="results">
+  <p class="prepared" id="prepared"></p>
+  <div class="actions"><button onclick="window.print()">Print or save as PDF</button><button class="ghost" id="share">Copy link to this proposal</button></div>
+  <div class="kpis">
+    <div class="kpi hero"><div class="v" id="kRoi">-</div><div class="l">Return for every rupiah invested</div></div>
+    <div class="kpi"><div class="v" id="kNet">-</div><div class="l">Net saving in the year</div></div>
+    <div class="kpi"><div class="v" id="kPay">-</div><div class="l">Months to pay back</div></div>
+    <div class="kpi"><div class="v" id="kBreak">-</div><div class="l">Turnover cut needed to break even</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>What staff turnover costs, and what Choose You saves</h2>
+    <div class="legend"><span style="--c:#B67267">Turnover cost</span><span style="--c:#B3B8D9">Choose You investment</span><span style="--c:#A8BBA2">Net saving</span></div>
+    <svg class="chart" id="chart" viewBox="0 0 760 330" role="img" aria-label="Turnover cost, investment and saving"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>The workings</h2>
+    <table class="out" id="work"></table>
+    <p class="note" id="summaryLine"></p>
+  </div>
+
+  <div class="panel">
+    <h2>Not counted yet</h2>
+    <p class="note" style="font-size:14px;color:var(--ink)">This return comes from staff turnover alone. Choose You also affects costs and benefits we have not put a figure on here:</p>
+    <ul class="later">
+      <li>Fewer sick days and less time off for stress</li>
+      <li>Higher productivity, and less time at work while unwell (presenteeism)</li>
+      <li>Fewer workplace incidents and complaints</li>
+      <li>Evidence for SMK3 audits and K3 inspections, cutting compliance risk</li>
+      <li>Easier hiring as an employer known to look after its people</li>
+    </ul>
+  </div>
+</section>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
+const idr=v=>{const a=Math.abs(v),s=v<0?'-':'';if(a>=1e9)return s+'IDR '+(a/1e9).toFixed(2).replace(/\.?0+$/,'')+'bn';if(a>=1e6)return s+'IDR '+(a/1e6).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+'m';return s+'IDR '+Math.round(a).toLocaleString('en-GB')};
+const full=v=>'IDR '+Math.round(v).toLocaleString('en-GB');
+const ids=['client','tier','year','curTO','tgtTO','nE','sE','nM','sM','nP','sP','months','rE','rM','rP','b1','s1','g1','b2','s2','g2','b3','s3','g3','b4','s4','g4','fY1','fRen','addons','waiver'];
+
+function priceFor(n,tier){
+  let p=null;
+  for(let i=1;i<=4;i++){ if(n>=num('b'+i)) p=num((tier==='Growth'?'g':'s')+i); }
+  return p===null?num((tier==='Growth'?'g':'s')+'1'):p;
+}
+function calc(){
+  const months=num('months'),cur=num('curTO')/100,tgt=num('tgtTO')/100;
+  const lv=[['Entry','nE','sE','rE'],['Manager','nM','sM','rM'],['Professional','nP','sP','rP']].map(([name,n,s,r])=>{
+    const staff=num(n),annual=num(s)*months,rep=num(r)/100;
+    const costPer=annual*rep;
+    return {name,staff,annual,rep,costPer,leaversNow:staff*cur,leaversTgt:staff*tgt,costNow:staff*cur*costPer,costTgt:staff*tgt*costPer};
+  });
+  const heads=lv.reduce((a,l)=>a+l.staff,0);
+  const tier=$('tier').value, year=$('year').value;
+  const perHead=priceFor(heads,tier);
+  const sub=perHead*heads*12;
+  const fnd=year==='Year one'?num('fY1')*(1-num('waiver')/100):num('fRen');
+  const inv=sub+fnd+num('addons');
+  const costNow=lv.reduce((a,l)=>a+l.costNow,0), costTgt=lv.reduce((a,l)=>a+l.costTgt,0);
+  const saving=costNow-costTgt, net=saving-inv;
+  const perPoint=lv.reduce((a,l)=>a+l.staff*0.01*l.costPer,0); // saving per 1 point of turnover
+  return {lv,heads,tier,year,perHead,sub,fnd,inv,costNow,costTgt,saving,net,perPoint,cur,tgt};
+}
+function render(){
+  const r=calc(), client=$('client').value||'the client';
+  $('hTitle').textContent='Return on investment for '+client;
+  $('hSub').textContent='Staff turnover savings from Choose You '+r.tier+', '+r.year.toLowerCase();
+  $('prepared').textContent='Prepared for '+client+' by Jack McGowan, Choose You. '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+'.';
+  const roi=r.inv>0?r.saving/r.inv:0;
+  $('kRoi').textContent=r.inv>0?roi.toFixed(2)+' : 1':'-';
+  $('kNet').textContent=idr(r.net);
+  $('kPay').textContent=r.saving>0?(r.inv/(r.saving/12)).toFixed(1):'-';
+  $('kBreak').textContent=r.perPoint>0?(r.inv/r.perPoint).toFixed(1)+' pts':'-';
+  // table
+  let h='<tr><th>Level</th><th>Staff</th><th>Leavers now</th><th>Leavers at target</th><th>Cost per leaver</th><th>Turnover cost now</th><th>At target</th></tr>';
+  r.lv.forEach(l=>{h+=`<tr><td>${l.name}</td><td>${l.staff.toLocaleString('en-GB')}</td><td>${l.leaversNow.toFixed(1)}</td><td>${l.leaversTgt.toFixed(1)}</td><td>${idr(l.costPer)}</td><td>${idr(l.costNow)}</td><td>${idr(l.costTgt)}</td></tr>`});
+  h+=`<tr class="total"><td>All staff</td><td>${r.heads.toLocaleString('en-GB')}</td><td>${(r.heads*r.cur).toFixed(1)}</td><td>${(r.heads*r.tgt).toFixed(1)}</td><td></td><td>${idr(r.costNow)}</td><td>${idr(r.costTgt)}</td></tr>`;
+  h+=`<tr><td colspan="6">Saving from lower turnover</td><td>${idr(r.saving)}</td></tr>`;
+  h+=`<tr><td colspan="6">Choose You ${r.tier}: ${full(r.perHead)} a head a month x ${r.heads.toLocaleString('en-GB')} staff x 12</td><td>${idr(r.sub)}</td></tr>`;
+  h+=`<tr><td colspan="6">Foundation, ${r.year.toLowerCase()}</td><td>${idr(r.fnd)}</td></tr>`;
+  if(num('addons')>0) h+=`<tr><td colspan="6">Add-ons</td><td>${idr(num('addons'))}</td></tr>`;
+  h+=`<tr class="total"><td colspan="6">Net saving in the year</td><td>${idr(r.net)}</td></tr>`;
+  $('work').innerHTML=h;
+  $('summaryLine').textContent=r.heads<100?'Choose You works with companies of 100 staff or more.':
+    `Each percentage point less turnover saves about ${idr(r.perPoint)} a year. Cutting turnover from ${(r.cur*100).toFixed(1)}% to ${(r.tgt*100).toFixed(1)}% saves ${idr(r.saving)} against ${idr(r.inv)} invested.`;
+  drawChart(r);
+}
+function drawChart(r){
+  const svg=$('chart'),W=760,H=330,L=90,B=290,T=20;
+  const bars=[
+    {label:'Turnover cost now',v:r.costNow,c:'#B67267'},
+    {label:'Turnover cost at target',v:r.costTgt,c:'#B67267'},
+    {label:'Choose You investment',v:r.inv,c:'#B3B8D9'},
+    {label:'Net saving',v:Math.max(r.net,0),c:'#A8BBA2',neg:r.net<0}
+  ];
+  const max=Math.max(...bars.map(b=>b.v),1);
+  const step=niceStep(max/4); const top=Math.ceil(max/step)*step;
+  const y=v=>B-(v/top)*(B-T);
+  let s='';
+  for(let v=0;v<=top+1;v+=step){s+=`<line x1="${L}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#eee4d6" stroke-width="1"/><text class="axis" x="${L-8}" y="${y(v)+4}" text-anchor="end">${idr(v).replace('IDR ','')}</text>`;}
+  const slot=(W-10-L)/bars.length, bw=Math.min(90,slot*0.5);
+  bars.forEach((b,i)=>{
+    const x=L+slot*i+(slot-bw)/2, yy=y(b.v), h=B-yy;
+    const rr=Math.min(4,h/2);
+    const path=h>0?`M${x},${B} L${x},${yy+rr} Q${x},${yy} ${x+rr},${yy} L${x+bw-rr},${yy} Q${x+bw},${yy} ${x+bw},${yy+rr} L${x+bw},${B} Z`:'';
+    s+=`<rect x="${x-10}" y="${T}" width="${bw+20}" height="${B-T}" fill="transparent" data-tip="${b.label}: ${b.neg?idr(r.net)+' (no net saving)':full(b.v)}"/>`;
+    if(path) s+=`<path d="${path}" fill="${b.c}" pointer-events="none"/>`;
+    s+=`<text x="${x+bw/2}" y="${(h>0?yy:B)-8}" text-anchor="middle" font-size="13" font-weight="600" pointer-events="none">${b.neg?idr(r.net):idr(b.v)}</text>`;
+    s+=`<text class="axis" x="${x+bw/2}" y="${B+20}" text-anchor="middle">${b.label}</text>`;
+  });
+  s+=`<line x1="${L}" x2="${W-10}" y1="${B}" y2="${B}" stroke="#6b6670" stroke-width="1"/>`;
+  svg.innerHTML=s;
+}
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1)));const f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+// tooltip
+const tip=$('tip');
+$('chart').addEventListener('mousemove',e=>{const t=e.target.getAttribute('data-tip');if(t){tip.textContent=t;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-28)+'px';tip.style.opacity=1}else tip.style.opacity=0});
+$('chart').addEventListener('mouseleave',()=>tip.style.opacity=0);
+// state in the link, so a proposal can be shared
+function save(){const p=new URLSearchParams();ids.forEach(i=>p.set(i,$(i).value));history.replaceState(null,'','#'+p.toString());}
+function load(){const p=new URLSearchParams(location.hash.slice(1));ids.forEach(i=>{if(p.has(i))$(i).value=p.get(i)});}
+$('share').addEventListener('click',()=>{save();navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('share').textContent='Link copied';setTimeout(()=>$('share').textContent='Copy link to this proposal',1500)}).catch(()=>{})});
+ids.forEach(i=>$(i).addEventListener('input',()=>{render();save()}));
+load();render();
+</script>
+</body>
+</html>
