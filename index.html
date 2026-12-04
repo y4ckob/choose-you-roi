@@ -105,6 +105,22 @@ button.ghost{background:#fff;color:var(--ink)}
     </details>
   </div>
 
+  <div class="panel">
+    <details id="extraBox">
+      <summary>Extra benefits (optional)</summary>
+      <p class="note">Off by default. The headline return counts staff turnover only. Turn this on to try sick days and productivity on top.</p>
+      <label>Include in the results<select id="xOn"><option>No</option><option>Yes</option></select></label>
+      <h3>Sick days</h3>
+      <label>Mental-health sick days per person a year<input type="number" id="xDays" value="2" step="0.5" min="0"></label>
+      <label>Cut from Choose You (%)<input type="number" id="xDaysCut" value="25" step="5" min="0" max="100"></label>
+      <label>Working days a year<input type="number" id="xWork" value="250" step="5" min="1"></label>
+      <h3>Productivity</h3>
+      <label>Pay lost to working while unwell (%)<input type="number" id="xPres" value="3" step="0.5" min="0"></label>
+      <label>Cut from Choose You (%)<input type="number" id="xPresCut" value="15" step="5" min="0" max="100"></label>
+      <p class="note">Working while unwell (presenteeism) is usually the largest cost of poor mental health at work (Deloitte UK, 2024).</p>
+    </details>
+  </div>
+
   <div class="panel no-print">
     <details>
       <summary>Choose You price list</summary>
@@ -128,7 +144,7 @@ button.ghost{background:#fff;color:var(--ink)}
   <p class="prepared" id="prepared"></p>
   <div class="actions"><button onclick="window.print()">Print or save as PDF</button><button class="ghost" id="share">Copy link to this proposal</button></div>
   <div class="kpis">
-    <div class="kpi hero"><div class="v" id="kRoi">-</div><div class="l">Return for every rupiah invested</div></div>
+    <div class="kpi hero"><div class="v" id="kRoi">-</div><div class="l">Return for every rupiah invested, from turnover alone</div><div class="l" id="kRoiX"></div></div>
     <div class="kpi"><div class="v" id="kNet">-</div><div class="l">Net saving in the year</div></div>
     <div class="kpi"><div class="v" id="kPay">-</div><div class="l">Months to pay back</div></div>
     <div class="kpi"><div class="v" id="kBreak">-</div><div class="l">Turnover cut needed to break even</div></div>
@@ -148,7 +164,7 @@ button.ghost{background:#fff;color:var(--ink)}
 
   <div class="panel">
     <h2>Not counted yet</h2>
-    <p class="note" style="font-size:14px;color:var(--ink)">This return comes from staff turnover alone. Choose You also affects costs and benefits we have not put a figure on here:</p>
+    <p class="note" style="font-size:14px;color:var(--ink)">The headline return comes from staff turnover alone. Choose You also affects costs and benefits we have not put a figure on here:</p>
     <ul class="later">
       <li>Fewer sick days and less time off for stress</li>
       <li>Higher productivity, and less time at work while unwell (presenteeism)</li>
@@ -165,7 +181,7 @@ const $=id=>document.getElementById(id);
 const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?0:v};
 const idr=v=>{const a=Math.abs(v),s=v<0?'-':'';if(a>=1e9)return s+'IDR '+(a/1e9).toFixed(2).replace(/\.?0+$/,'')+'bn';if(a>=1e6)return s+'IDR '+(a/1e6).toFixed(a>=1e8?0:1).replace(/\.0$/,'')+'m';return s+'IDR '+Math.round(a).toLocaleString('en-GB')};
 const full=v=>'IDR '+Math.round(v).toLocaleString('en-GB');
-const ids=['client','tier','year','curTO','tgtTO','nE','sE','nM','sM','nP','sP','months','rE','rM','rP','b1','s1','g1','b2','s2','g2','b3','s3','g3','b4','s4','g4','fY1','fRen','addons','waiver'];
+const ids=['client','tier','year','curTO','tgtTO','nE','sE','nM','sM','nP','sP','months','rE','rM','rP','b1','s1','g1','b2','s2','g2','b3','s3','g3','b4','s4','g4','fY1','fRen','addons','waiver','xOn','xDays','xDaysCut','xWork','xPres','xPresCut'];
 
 function priceFor(n,tier){
   let p=null;
@@ -188,7 +204,12 @@ function calc(){
   const costNow=lv.reduce((a,l)=>a+l.costNow,0), costTgt=lv.reduce((a,l)=>a+l.costTgt,0);
   const saving=costNow-costTgt, net=saving-inv;
   const perPoint=lv.reduce((a,l)=>a+l.staff*0.01*l.costPer,0); // saving per 1 point of turnover
-  return {lv,heads,tier,year,perHead,sub,fnd,inv,costNow,costTgt,saving,net,perPoint,cur,tgt};
+  const payroll=lv.reduce((a,l)=>a+l.staff*l.annual,0);
+  const xOn=$('xOn').value==='Yes';
+  const xSick=payroll/Math.max(num('xWork'),1)*num('xDays')*num('xDaysCut')/100;
+  const xProd=payroll*num('xPres')/100*num('xPresCut')/100;
+  const xTotal=xOn?xSick+xProd:0;
+  return {lv,heads,tier,year,perHead,sub,fnd,inv,costNow,costTgt,saving,net,perPoint,cur,tgt,payroll,xOn,xSick,xProd,xTotal};
 }
 function render(){
   const r=calc(), client=$('client').value||'the client';
@@ -209,7 +230,13 @@ function render(){
   h+=`<tr><td colspan="6">Foundation, ${r.year.toLowerCase()}</td><td>${idr(r.fnd)}</td></tr>`;
   if(num('addons')>0) h+=`<tr><td colspan="6">Add-ons</td><td>${idr(num('addons'))}</td></tr>`;
   h+=`<tr class="total"><td colspan="6">Net saving in the year</td><td>${idr(r.net)}</td></tr>`;
+  if(r.xOn){
+    h+=`<tr><td colspan="6">Extra benefit: fewer sick days</td><td>${idr(r.xSick)}</td></tr>`;
+    h+=`<tr><td colspan="6">Extra benefit: higher productivity</td><td>${idr(r.xProd)}</td></tr>`;
+    h+=`<tr class="total"><td colspan="6">Net saving including extra benefits</td><td>${idr(r.net+r.xTotal)}</td></tr>`;
+  }
   $('work').innerHTML=h;
+  $('kRoiX').textContent=r.xOn&&r.inv>0?'With extra benefits: '+((r.saving+r.xTotal)/r.inv).toFixed(2)+' : 1':'';
   $('summaryLine').textContent=r.heads<100?'Choose You works with companies of 100 staff or more.':
     `Each percentage point less turnover saves about ${idr(r.perPoint)} a year. Cutting turnover from ${(r.cur*100).toFixed(1)}% to ${(r.tgt*100).toFixed(1)}% saves ${idr(r.saving)} against ${idr(r.inv)} invested.`;
   drawChart(r);
@@ -217,11 +244,12 @@ function render(){
 function drawChart(r){
   const svg=$('chart'),W=760,H=330,L=90,B=290,T=20;
   const bars=[
-    {label:'Turnover cost now',v:r.costNow,c:'#B67267'},
-    {label:'Turnover cost at target',v:r.costTgt,c:'#B67267'},
-    {label:'Choose You investment',v:r.inv,c:'#B3B8D9'},
+    {label:'Turnover now',v:r.costNow,c:'#B67267'},
+    {label:'At target',v:r.costTgt,c:'#B67267'},
+    {label:'Investment',v:r.inv,c:'#B3B8D9'},
     {label:'Net saving',v:Math.max(r.net,0),c:'#A8BBA2',neg:r.net<0}
   ];
+  if(r.xOn) bars.push({label:'With extras',v:Math.max(r.net+r.xTotal,0),c:'#A8BBA2',neg:r.net+r.xTotal<0,raw:r.net+r.xTotal});
   const max=Math.max(...bars.map(b=>b.v),1);
   const step=niceStep(max/4); const top=Math.ceil(max/step)*step;
   const y=v=>B-(v/top)*(B-T);
@@ -232,9 +260,9 @@ function drawChart(r){
     const x=L+slot*i+(slot-bw)/2, yy=y(b.v), h=B-yy;
     const rr=Math.min(4,h/2);
     const path=h>0?`M${x},${B} L${x},${yy+rr} Q${x},${yy} ${x+rr},${yy} L${x+bw-rr},${yy} Q${x+bw},${yy} ${x+bw},${yy+rr} L${x+bw},${B} Z`:'';
-    s+=`<rect x="${x-10}" y="${T}" width="${bw+20}" height="${B-T}" fill="transparent" data-tip="${b.label}: ${b.neg?idr(r.net)+' (no net saving)':full(b.v)}"/>`;
+    s+=`<rect x="${x-10}" y="${T}" width="${bw+20}" height="${B-T}" fill="transparent" data-tip="${b.label}: ${b.neg?idr(b.raw!==undefined?b.raw:r.net)+' (no net saving)':full(b.v)}"/>`;
     if(path) s+=`<path d="${path}" fill="${b.c}" pointer-events="none"/>`;
-    s+=`<text x="${x+bw/2}" y="${(h>0?yy:B)-8}" text-anchor="middle" font-size="13" font-weight="600" pointer-events="none">${b.neg?idr(r.net):idr(b.v)}</text>`;
+    s+=`<text x="${x+bw/2}" y="${(h>0?yy:B)-8}" text-anchor="middle" font-size="13" font-weight="600" pointer-events="none">${b.neg?idr(b.raw!==undefined?b.raw:r.net):idr(b.v)}</text>`;
     s+=`<text class="axis" x="${x+bw/2}" y="${B+20}" text-anchor="middle">${b.label}</text>`;
   });
   s+=`<line x1="${L}" x2="${W-10}" y1="${B}" y2="${B}" stroke="#6b6670" stroke-width="1"/>`;
