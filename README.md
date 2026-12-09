@@ -1,13 +1,27 @@
-# Choose You - ROI proposal generator
+# Choose You - pricing and ROI proposal generator
 
-A one-page tool that works out a client's return on investment from lower staff turnover.
+A one-page sales tool: prices a client on Foundation plus Stability or Growth, and works out the return on investment from lower staff turnover.
 
-Enter the client's current and target staff turnover, the number of staff and average monthly salary at entry, manager and professional level, and the Choose You tier. The page shows the cost of turnover now and at target, the Choose You investment (from the price list), net saving, return per rupiah invested, payback months and the turnover cut needed to break even.
+Version 2, 9 December 2026.
 
-- Every figure is editable, including the cost of replacing a leaver and the price list.
-- "Copy link to this proposal" saves the inputs in the link, so a proposal can be reopened or shared.
-- "Print or save as PDF" gives a clean client-facing version without the inputs.
+## What it does
 
-It is a single `index.html` with no build step. To publish, turn on GitHub Pages for the main branch.
+- **Proposal tab.** Enter the client's staff and salaries by level, current and target turnover, and any add-ons. The page prices both care tiers side by side (Foundation, care tier, add-ons, all-in cost per head, quarterly invoice, year two), highlights the proposed tier, and shows the return from turnover alone: return per rupiah, net saving, payback months and the turnover cut needed to break even.
+- **Price list and settings tab.** The agreed price list (7 December 2026, Ian's model), the "to test" Foundation prices, add-on prices, VAT, invoicing terms and the tier allowances the platform applies (sessions, time to a psychologist, video topics, group sessions, training days). Save as defaults in this browser, reset to the agreed prices, or download and load the settings as a JSON file.
+- **Optional extra benefits.** Absence and low-performance costs from the Duke-NUS 2025 Indonesian study, with Ian's prevention shares, shown as "what if" on top of the turnover headline.
+- **Copy link** stores every input in the link; **Print or save as PDF** gives a clean client-facing version.
 
-Sources for default replacement costs: ATD; Manatal; Center for American Progress. Indonesian attrition: Aon Salary Increase and Turnover Study 2025.
+## Agreed prices (per employee a month, IDR)
+
+| Staff | Stability | Growth |
+|---|---|---|
+| 100–199 | 109,000 | 159,000 |
+| 200–499 | 99,000 | 149,000 |
+| 500–1,999 | 89,000 | 139,000 |
+| 2,000+ | 79,000 | 129,000 |
+
+Foundation: IDR 70m year one, IDR 35m renewal (testing 60m / 45m).
+
+It is a single `index.html` with no build step. Nothing is sent anywhere; inputs stay in the browser. To publish, turn on GitHub Pages for the main branch.
+
+Sources: ATD; Manatal; Center for American Progress (replacement costs). Aon Salary Increase and Turnover Study 2025 (Indonesian attrition). Duke-NUS 2025 (absence and low-performance costs).
